@@ -37,16 +37,14 @@ El sistema se divide en las siguientes capas:
 
 - **Facilidad de pruebas:** permite evaluar de manera aislada las reglas de negocio, los mecanismos de persistencia y las interfaces de usuario.
 
-- **Seguridad:** facilita la centralización de las validaciones, la autenticación y el control de permisos, protegiendo la información administrativa y las sugerencias de los usuarios.
-
 - **Rendimiento suficiente:** el volumen esperado de solicitudes y la complejidad de las operaciones no justifican mecanismos avanzados de procesamiento distribuido.
 
 ### Alternativas consideradas
 
 | Arquitectura | Motivo por el cual no se seleccionó |
 |---|---|
-| Microkernel | El sistema no requiere un núcleo extensible mediante plugins independientes. |
-| Orientada a eventos | Las operaciones principales pueden resolverse mediante un modelo convencional de solicitud y respuesta, sin introducir canales de eventos. |
+| Microkernel | El sistema no requiere de plugins independientes. |
+| Orientada a eventos | Las operaciones principales no están detonadas por un evento, todas se pueden resolverse mediante un modelo convencional. |
 | Microservicios | La escala del proyecto no justifica el costo ni la complejidad de gestionar múltiples servicios independientes. |
 | Espacial | No se esperan cargas de procesamiento que requieran distribución y replicación de datos en memoria. |
 
