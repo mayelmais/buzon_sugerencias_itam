@@ -245,3 +245,27 @@ De los 3 que menciona el video, el nuestro es **"liberar lo digital"**: una app 
 
 
 # 6. Cálculo de estimado de personas usándola por mes
+
+### ¿A quién contamos?
+
+Un usuario activo mensual es una persona que hace al menos una acción del buzón durante el mes: consultar el tablero o un folio, enviar o apoyar una sugerencia, o atenderla desde el panel. Cada cuenta institucional se cuenta una sola vez, aunque haga varias acciones o use más de un dispositivo. Firebase Authentication y Cloud Scheduler no se cuentan como personas; las tareas automáticas sí pueden generar operaciones para el cálculo de costos.
+
+### ¿Cómo lo estimamos?
+
+La [Bolsa de Trabajo del ITAM](https://bolsadetrabajo.itam.mx/es/instituciones) reporta más de 4,500 estudiantes activos. Usamos **4,500** como base redondeada de planeación, no como matrícula exacta del semestre. Separamos dos supuestos: qué proporción de estudiantes se entera del buzón en el mes y qué proporción de quienes se enteran lo usa al menos una vez. Sumamos aparte a los administradores activos estimados, sin duplicar cuentas.
+
+**Usuarios activos al mes = (4,500 × alcance × uso entre quienes se enteraron) + administradores activos.**
+
+| Escenario | Alcance | Uso entre quienes se enteraron | Estudiantes activos | Administradores activos | Total mensual |
+|---|---:|---:|---:|---:|---:|
+| Piloto: difusión en algunos grupos | 25 % | 20 % | 225 | 5 | 230 |
+| Base: difusión por canales institucionales | 40 % | 30 % | 540 | 8 | **548** |
+| Alto: mayor difusión y adopción | 50 % | 40 % | 900 | 12 | 912 |
+
+En el **escenario base**, de 4,500 estudiantes estimamos que 1,800 se enteran del buzón (`4,500 × 0.40`). Si 3 de cada 10 de ellos lo usan, son 540 estudiantes (`1,800 × 0.30`). Con 8 administradores, el total es de **548 personas activas al mes**.
+
+### ¿Por qué usamos ese escenario y cómo lo validamos?
+
+El escenario base supone que el buzón se difunde más allá de un piloto, pero no que todo el alumnado necesita usarlo cada mes. Los porcentajes y las cantidades de administradores son supuestos de planeación, no datos observados. Después del primer mes, los sustituiríamos por el conteo de cuentas únicas con al menos una acción válida y ajustaríamos la proyección.
+
+Para el apartado de costos, usaríamos 548 personas como referencia inicial. Los usuarios mensuales no son usuarios simultáneos ni equivalen a operaciones: para estimar el consumo de Firebase también hay que calcular cuántas lecturas y escrituras genera cada acción y sumar las tareas programadas.
