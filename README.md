@@ -110,7 +110,18 @@ El sistema se divide en las siguientes capas:
 
 - **Capa de persistencia:** abstrae el acceso a la base de datos mediante repositorios. Se encarga de consultar, almacenar, actualizar y transformar la información, evitando que la lógica de negocio dependa directamente de los mecanismos de almacenamiento.
 
-- **Capa de base de datos:** responsable del almacenamiento permanente de las sugerencias, usuarios administrativos, categorías e historiales de seguimiento. Para esta capa se utilizarán los servicios de base de datos de Firebase.
+- **Capa de base de datos:** responsable del almacenamiento permanente de las sugerencias, usuarios administrativos, categorías e historiales de seguimiento. Se utiliza **Cloud Firestore** de Firebase.
+
+### Tecnologías por capa
+
+| Capa | Se implementa con | Casos de uso que la usan |
+|---|---|---|
+| Presentación | Aplicación web en **Firebase Hosting** | Formulario (CU-03), tablero (CU-08), consulta de folios (CU-10), panel (CU-12) |
+| Negocio | **Cloud Functions** (reglas, priorización, folios) + **Firebase Authentication** (solo cuentas `@itam.mx`) | CU-01, CU-04, CU-13, CU-22 |
+| Persistencia | Repositorios en Cloud Functions que leen y escriben en Firestore | Todos los que guardan o consultan datos |
+| Base de datos | **Cloud Firestore** (sugerencias, usuarios, historial de estados) | — |
+
+Además, **Cloud Scheduler** ejecuta cada noche el recálculo de prioridades (CU-22). Es una tarea programada, no un evento, por lo que no cambia la arquitectura en capas.
 
 ### Justificación de la arquitectura
 
