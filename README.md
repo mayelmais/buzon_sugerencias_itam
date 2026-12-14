@@ -148,6 +148,46 @@ Además, **Cloud Scheduler** ejecuta cada noche el recálculo de prioridades (CU
 
 # 4. Definición de 3 pruebas
 
+Las siguientes pruebas cubren tres riesgos del buzón: que entre alguien sin cuenta institucional, que se ordenen mal las sugerencias y que se pierda la confidencialidad o el seguimiento de un folio. Son pruebas propuestas; todavía no se reportan resultados de ejecución.
+
+### P01. Inicio de sesión con cuenta institucional
+
+- **Tipo:** integración. **Casos de uso:** CU-01 y CU-02.
+- **Qué se comprueba:** que Firebase Authentication y la capa de negocio solo permitan acceder con una cuenta válida `@itam.mx`.
+- **Pasos:** iniciar sesión con una cuenta de estudiante válida `@itam.mx` y abrir el tablero. Cerrar sesión y repetir con una cuenta válida de otro dominio. En el segundo caso, intentar también abrir directamente el tablero.
+- **Resultado esperado:** la cuenta institucional entra al tablero; la externa recibe un aviso de acceso restringido y no puede consultar datos del buzón, incluso si abre el enlace directamente.
+- **Por qué importa:** ocultar el tablero en la interfaz no basta; el acceso a los datos también debe quedar restringido.
+
+### P02. Cálculo y clasificación de prioridad
+
+- **Tipo:** unitaria. **Caso de uso:** CU-22.
+- **Qué se comprueba:** que la regla `3 × apoyos + peso de la categoría + min(días abierta, 20)` calcule bien el puntaje y aplique los límites de cada nivel.
+
+| Categoría (peso) | Apoyos | Días abierta | Resultado esperado |
+|---|---:|---:|---|
+| Cafetería (8) | 4 | 4 | 24 puntos · Baja |
+| Cafetería (8) | 4 | 5 | 25 puntos · Media |
+| Seguridad (25) | 3 | 10 | 44 puntos · Media |
+| Seguridad (25) | 3 | 11 | 45 puntos · Alta |
+| Cafetería (8) | 4 | 20 | 40 puntos · Media |
+| Cafetería (8) | 4 | 21 | 40 puntos · Media |
+
+- **Criterio de aprobación:** todos los puntajes y niveles coinciden con la tabla al evaluar la función de prioridad sin depender de Firestore ni de Cloud Scheduler.
+- **Por qué importa:** los casos 24/25 y 44/45 detectan errores justo donde cambia el nivel; 20/21 demuestra que la antigüedad deja de sumar después del tope.
+
+### P03. Sugerencia anónima de principio a fin
+
+- **Tipo:** extremo a extremo. **Casos de uso:** CU-03 a CU-05, CU-07 y CU-10 a CU-16.
+- **Preparación:** usar una cuenta de estudiante, una de administrador del área correspondiente y otra de administrador de un área distinta. Cargar una sugerencia parecida como dato de prueba.
+- **Pasos y resultados esperados:**
+  1. El estudiante llena el formulario y activa el anonimato. El sistema muestra la sugerencia parecida antes del envío. Si decide continuar porque su propuesta es distinta, recibe un folio único y la sugerencia queda en **Recibida**.
+  2. El administrador del área ve la sugerencia sin poder identificar al autor. El administrador de otra área no puede atenderla.
+  3. El administrador autorizado pasa la sugerencia a **En revisión** y luego a **En proceso**. Intenta marcarla como **Solucionada** sin respuesta oficial: el sistema impide el cambio. Al agregar la respuesta, permite cerrarla.
+  4. El estudiante consulta el folio y ve el estado final, la respuesta y el historial de cambios. Recibe avisos de los cambios válidos sin que se revele su identidad en el tablero ni en el panel.
+- **Por qué importa:** la prueba conecta formulario, reglas de negocio, permisos, persistencia y avisos en el mismo flujo. Así se comprueba que el anonimato no impide darle seguimiento a la sugerencia.
+
+Las pruebas automáticas formarían parte de **Build** en GitHub Actions. La prueba de principio a fin también se verificaría en **staging** antes de promover una versión a producción.
+
 # 5. Definición de las prácticas de DevOps
 
 ### ¿Por qué DevOps?
