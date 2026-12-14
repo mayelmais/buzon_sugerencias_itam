@@ -139,8 +139,6 @@ El sistema se divide en las siguientes capas:
 
 # 5. Definición de las prácticas de DevOps
 
-## Prácticas de DevOps
-
 ### ¿Por qué DevOps?
 
 Desarrollo quiere sacar cambios rápido; Operaciones quiere que el sistema no se caiga. DevOps junta a los dos. En nuestro equipo no hay esa división: los 4 integrantes programan, despliegan y cuidan que el buzón funcione.
