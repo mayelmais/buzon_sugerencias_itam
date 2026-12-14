@@ -269,3 +269,7 @@ En el **escenario base**, de 4,500 estudiantes estimamos que 1,800 se enteran de
 El escenario base supone que el buzón se difunde más allá de un piloto, pero no que todo el alumnado necesita usarlo cada mes. Los porcentajes y las cantidades de administradores son supuestos de planeación, no datos observados. Después del primer mes, los sustituiríamos por el conteo de cuentas únicas con al menos una acción válida y ajustaríamos la proyección.
 
 Para el apartado de costos, usaríamos 548 personas como referencia inicial. Los usuarios mensuales no son usuarios simultáneos ni equivalen a operaciones: para estimar el consumo de Firebase también hay que calcular cuántas lecturas y escrituras genera cada acción y sumar las tareas programadas.
+
+### Criterio de evaluación del piloto
+
+Al cierre del primer mes, compararemos el número de cuentas activas únicas con las **548** del escenario base. Si observamos menos de **230**, estaremos por debajo del escenario piloto. Para entender por qué, haremos una encuesta breve: preguntaremos a los estudiantes si conocían el buzón y si lo usaron. A quienes lo conocían pero no lo usaron, les preguntaremos qué se los impidió. Si pocos lo conocían, reforzaremos la difusión. Si reportan dificultades para usarlo, revisaremos el acceso y el formulario antes de ampliar el piloto.
