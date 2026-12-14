@@ -7,6 +7,91 @@
 
 # 1. Casos de uso del proyecto
 
+### Actores
+
+| Actor | Descripción |
+|---|---|
+| **Estudiante** | Envía, consulta y apoya sugerencias, y sigue su folio. |
+| **Administrador** | Atiende las sugerencias de su área: cambia estados, prioriza y modera. |
+| **Administrador general** | Hace todo lo del Administrador y además da de alta a los administradores. |
+| **Firebase Authentication** | Sistema externo que valida que la cuenta sea `@itam.mx`. |
+| **Programador de tareas** | Sistema externo que recalcula las prioridades cada noche. |
+
+Estudiante y Administrador son tipos de **Usuario ITAM** (generalización).
+
+### Diagrama
+
+<img width="2520" height="1905" alt="casos-de-uso" src="https://github.com/user-attachments/assets/30349de4-ed54-4651-9cb8-3e7d112287c2" />
+
+
+- **«include»:** el caso siempre usa al otro. Por ejemplo, enviar una sugerencia siempre genera un folio.
+- **«extend»:** es opcional. Por ejemplo, adjuntar una foto al enviar.
+
+### Lista de casos de uso
+
+| ID | Caso de uso | Actor |
+|---|---|---|
+| CU-01 | Iniciar sesión (solo `@itam.mx`) | Usuario ITAM |
+| CU-02 | Rechazar acceso no institucional («extend» de CU-01) | — |
+| CU-03 | Enviar sugerencia | Estudiante |
+| CU-04 | Generar folio («include» de CU-03) | — |
+| CU-05 | Detectar sugerencias similares («include» de CU-03) | — |
+| CU-06 | Adjuntar evidencia («extend» de CU-03) | — |
+| CU-07 | Publicar de forma anónima («extend» de CU-03) | — |
+| CU-08 | Consultar tablero de sugerencias | Estudiante |
+| CU-09 | Apoyar sugerencia («extend» de CU-08) | — |
+| CU-10 | Consultar seguimiento por folio | Estudiante |
+| CU-11 | Ver historial de estados («include» de CU-10) | — |
+| CU-12 | Revisar sugerencias en el panel | Administrador |
+| CU-13 | Cambiar estado de sugerencia | Administrador |
+| CU-14 | Registrar cambio en historial («include» de CU-13) | — |
+| CU-15 | Notificar al estudiante («include» de CU-13) | Estudiante |
+| CU-16 | Publicar respuesta oficial («extend» de CU-13) | — |
+| CU-17 | Ajustar prioridad o categoría | Administrador |
+| CU-18 | Moderar sugerencia (ocultar o fusionar duplicadas) | Administrador |
+| CU-19 | Consultar dashboard y reportes | Administrador |
+| CU-20 | Exportar reporte («extend» de CU-19) | — |
+| CU-21 | Gestionar administradores | Administrador general |
+| CU-22 | Recalcular prioridades | Programador de tareas |
+| CU-23 | Archivar sugerencias solucionadas | Programador de tareas |
+
+### Casos de uso principales
+
+**CU-03 Enviar sugerencia** — *Estudiante*
+1. Llena título, descripción y categoría.
+2. El sistema le muestra sugerencias parecidas; si alguna es igual, puede apoyarla en lugar de crear otra.
+3. Envía la sugerencia y recibe un folio (`BZ-2026-000123`).
+
+*Alternativas:* adjuntar foto, publicar como anónimo. Límite: 3 sugerencias por día.
+
+**CU-08 Consultar tablero** — *Estudiante*
+1. Ve todas las sugerencias activas, ordenadas por prioridad.
+2. Filtra por categoría, estado o prioridad.
+3. Puede apoyar las que le interesen (una vez cada una, y no las suyas).
+
+**CU-10 Consultar seguimiento por folio** — *Estudiante*
+1. Escribe su folio.
+2. Ve el estado actual, la respuesta del área y el historial de cambios.
+
+**CU-12 Revisar sugerencias** — *Administrador*
+1. Ve la bandeja de su área, ordenada por prioridad.
+2. Abre una sugerencia y desde ahí la atiende (CU-13, CU-17 o CU-18).
+
+**CU-13 Cambiar estado** — *Administrador*
+1. Elige el nuevo estado.
+2. Si es *Solucionada* o *Rechazada*, escribe una respuesta oficial.
+3. El sistema guarda el cambio en el historial y avisa al estudiante.
+
+**CU-22 Recalcular prioridades** — *Programador de tareas*
+Cada noche se recalcula la prioridad de todas las sugerencias activas, para que ninguna se quede olvidada.
+
+### Reglas principales
+
+- **Prioridad:** `puntos = 3 × apoyos + peso de la categoría + días abierta (máx. 20)`. Alta ≥ 45 · Media 25–44 · Baja < 25. La categoría Seguridad pesa más (25) que, por ejemplo, Cafetería (8).
+- **Estados:** Recibida → En revisión → En proceso → Solucionada. También puede pasar a Rechazada o Duplicada.
+- **Anonimato:** en las sugerencias anónimas nadie ve al autor, ni los administradores, pero el estudiante sí recibe sus avisos.
+- Cada administrador solo atiende las categorías de su área.
+
 # 2. Arquitectura
 
 ### Arquitectura seleccionada
@@ -53,5 +138,61 @@ El sistema se divide en las siguientes capas:
 # 4. Definición de 3 pruebas
 
 # 5. Definición de las prácticas de DevOps
+
+## Prácticas de DevOps
+
+### ¿Por qué DevOps?
+
+Desarrollo quiere sacar cambios rápido; Operaciones quiere que el sistema no se caiga. DevOps junta a los dos. En nuestro equipo no hay esa división: los 4 integrantes programan, despliegan y cuidan que el buzón funcione.
+
+Buscamos dos beneficios, en equilibrio:
+- **Velocidad:** que una mejora llegue rápido a los estudiantes.
+- **Calidad:** que lo que llega funcione y no rompa nada.
+
+### Nuestro pipeline
+
+```mermaid
+flowchart LR
+    I[Ideación] --> C[Código] --> B[Build] --> D[Deploy] --> M[Manage] --> L[Learn]
+    L -.mejora continua.-> I
+```
+
+| Etapa | Qué hacemos | Herramienta |
+|---|---|---|
+| **1. Ideación** | Cada caso de uso es un issue en un tablero Kanban (Por hacer → En progreso → Hecho). | GitHub Projects |
+| **2. Código** | Una rama por issue y un Pull Request revisado por otro integrante antes de entrar a `main`. Nadie fusiona su propio PR. | GitHub |
+| **3. Build** | En cada PR se corren automáticamente las pruebas y se construye la app. Si algo falla, no se puede fusionar. | GitHub Actions |
+| **4. Deploy** | Al fusionar a `main` se despliega solo a **pruebas** (staging). Para pasar a **producción** se crea una versión (`v1.0.0`) y un integrante la aprueba. | GitHub Actions + Firebase Hosting |
+| **5. Manage** | Revisamos errores y tiempos de carga, y tenemos una alerta si el gasto se acerca al presupuesto. Si algo falla, regresamos a la versión anterior en 1 minuto. La base de datos se respalda diario. | Firebase Console, Cloud Monitoring |
+| **6. Learn** | Cada semana, una retro de 15 minutos: qué salió mal y qué mejorar. Las sugerencias de los estudiantes sobre el propio buzón entran como issues nuevos. | GitHub Issues |
+
+### ¿Cómo sabemos que funciona?
+
+| Beneficio | Métrica | Meta |
+|---|---|---|
+| Velocidad | Despliegues a producción | Al menos 1 por semana |
+| Velocidad | Tiempo de un cambio, desde el commit hasta producción | Menos de 2 días |
+| Calidad | Despliegues que hubo que revertir | Menos del 15 % |
+| Calidad | Tiempo para recuperarse de una falla | Menos de 1 hora |
+
+### Caso de uso de DevOps que nos aplica
+
+De los 3 que menciona el video, el nuestro es **"liberar lo digital"**: una app nativa de la nube (Firebase) con entrega continua, desde la idea hasta la mejora continua.
+
+### Personas, procesos y herramientas
+
+- **Personas:** 4 integrantes; todos revisan el código de los demás.
+- **Procesos:** rama → PR → revisión → pruebas automáticas → staging → producción con aprobación.
+- **Herramientas:** GitHub, GitHub Actions y Firebase.
+
+### Reparto del equipo (mínimo 3 PRs por integrante)
+
+| Integrante | Se encarga de | Sus PRs |
+|---|---|---|
+| 1 | Pantallas del estudiante | formulario · tablero · consulta de folio |
+| 2 | Pantallas del administrador | panel · cambio de estado · dashboard |
+| 3 | Lógica y base de datos | repositorios · priorización · reglas de Firestore |
+| 4 | DevOps, pruebas y documentación | pipeline · pruebas · docs |
+
 
 # 6. Cálculo de estimado de personas usándola por mes
