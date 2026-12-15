@@ -218,6 +218,8 @@ Los porcentajes de participación se conservaron como están en la plantilla. El
 Los días de la columna **Estimado** son una estimación de planeación por funcionalidad y perfil, hecha a partir del alcance de los CU, no un registro de horas efectivamente trabajadas por los integrantes. La columna **Estimado real** es el estimado ajustado con el factor 1.30, no una medición histórica.
 
 ### Desglose resultante
+![Foto de Excel de Costos](images/costos_datos.png)
+
 
 | Concepto | Importe |
 |---|---:|
