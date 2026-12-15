@@ -324,7 +324,7 @@ Para el apartado de costos, usaríamos 548 personas como referencia inicial. Los
 
 Al cierre del primer mes, compararemos el número de cuentas activas únicas con las **548** del escenario base. Si observamos menos de **230**, estaremos por debajo del escenario piloto. Para entender por qué, haremos una encuesta breve: preguntaremos a los estudiantes si conocían el buzón y si lo usaron. A quienes lo conocían pero no lo usaron, les preguntaremos qué se los impidió. Si pocos lo conocían, reforzaremos la difusión. Si reportan dificultades para usarlo, revisaremos el acceso y el formulario antes de ampliar el piloto.
 
-# Demo
+# 7. Demo
 
 Aplicación web para que los estudiantes del ITAM propongan mejoras para la escuela, apoyen las ideas de sus compañeros y sigan cómo las atiende cada área. Los administradores de cada área revisan las sugerencias, las priorizan y actualizan su estado hasta resolverlas.
 
