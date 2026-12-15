@@ -1,4 +1,4 @@
-[README-demo.md](https://github.com/user-attachments/files/36358080/README-demo.md)# Equipo PAID
+# Equipo PAID
 
 - Pablo Ernesto Gómez Ignorosa
 - Ana Sofía Ceballos Martínez
