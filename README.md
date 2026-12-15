@@ -193,6 +193,8 @@ Las pruebas automáticas formarían parte de **Build** en GitHub Actions. La pru
 
 # 5. Definición de las prácticas de DevOps
 
+> Basado en *What is DevOps?* — Andrea Crawford, IBM Technology (https://www.youtube.com/watch?v=UbtB4sMaaNM).
+
 ### ¿Por qué DevOps?
 
 Desarrollo quiere sacar cambios rápido; Operaciones quiere que el sistema no se caiga. DevOps junta a los dos. En nuestro equipo no hay esa división: los 4 integrantes programan, despliegan y cuidan que el buzón funcione.
@@ -212,9 +214,9 @@ flowchart LR
 | Etapa | Qué hacemos | Herramienta |
 |---|---|---|
 | **1. Ideación** | Cada caso de uso es un issue en un tablero Kanban (Por hacer → En progreso → Hecho). | GitHub Projects |
-| **2. Código** | Una rama por issue y un Pull Request revisado por otro integrante antes de entrar a `main`. Nadie fusiona su propio PR. | GitHub |
-| **3. Build** | En cada PR se corren automáticamente las pruebas y se construye la app. Si algo falla, no se puede fusionar. | GitHub Actions |
-| **4. Deploy** | Al fusionar a `main` se despliega solo a **pruebas** (staging). Para pasar a **producción** se crea una versión (`v1.0.0`) y un integrante la aprueba. | GitHub Actions + Firebase Hosting |
+| **2. Código** | Una rama por issue y un Pull Request para integrar los cambios a `main`. | GitHub |
+| **3. Build** | En cada PR se corren automáticamente las pruebas de la app. Si algo falla, se corrige antes de fusionar. | GitHub Actions |
+| **4. Deploy** | Al fusionar a `main` se despliega a **pruebas** (staging). Para pasar a **producción** se crea una versión (`v1.0.0`). | GitHub Actions + Firebase Hosting |
 | **5. Manage** | Revisamos errores y tiempos de carga, y tenemos una alerta si el gasto se acerca al presupuesto. Si algo falla, regresamos a la versión anterior en 1 minuto. La base de datos se respalda diario. | Firebase Console, Cloud Monitoring |
 | **6. Learn** | Cada semana, una retro de 15 minutos: qué salió mal y qué mejorar. Las sugerencias de los estudiantes sobre el propio buzón entran como issues nuevos. | GitHub Issues |
 
@@ -233,18 +235,18 @@ De los 3 que menciona el video, el nuestro es **"liberar lo digital"**: una app 
 
 ### Personas, procesos y herramientas
 
-- **Personas:** 4 integrantes; todos revisan el código de los demás.
-- **Procesos:** rama → PR → revisión → pruebas automáticas → staging → producción con aprobación.
-- **Herramientas:** GitHub, GitHub Actions y Firebase.
+- **Personas:** 4 integrantes; cada quien es responsable de sus cambios de principio a fin.
+- **Procesos:** rama → PR → pruebas automáticas → staging → producción.
+- **Herramientas:** GitHub, GitHub Actions, Python (Flask) y Firebase.
 
 ### Reparto del equipo (mínimo 3 PRs por integrante)
 
 | Integrante | Se encarga de | Sus PRs |
 |---|---|---|
-| 1 | Pantallas del estudiante | formulario · tablero · consulta de folio |
-| 2 | Pantallas del administrador | panel · cambio de estado · dashboard |
-| 3 | Lógica y base de datos | repositorios · priorización · reglas de Firestore |
-| 4 | DevOps, pruebas y documentación | pipeline · pruebas · docs |
+| Pablo | Pantallas del estudiante | formulario · tablero · consulta de folio |
+| Ana Sofía | Pantallas del administrador | panel · cambio de estado · dashboard |
+| Ismael | Lógica y base de datos | repositorios · priorización · reglas |
+| Dulce | DevOps, pruebas y documentación | pipeline · pruebas · docs |
 
 
 # 6. Cálculo de estimado de personas usándola por mes
