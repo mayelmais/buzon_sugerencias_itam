@@ -58,7 +58,7 @@ Estudiante y Administrador son tipos de **Usuario ITAM** (generalización).
 ### Casos de uso principales
 
 **CU-03 Enviar sugerencia** — *Estudiante*
-1. 1. Llena título, categoría, ubicación del problema y descripción.
+1. Llena título, categoría, ubicación del problema y descripción.
 2. El sistema le muestra sugerencias parecidas; si alguna es igual, puede apoyarla en lugar de crear otra.
 3. Envía la sugerencia y recibe un folio (`BZ-2026-000123`).
 
@@ -146,7 +146,7 @@ Además, **Cloud Scheduler** ejecuta cada noche el recálculo de prioridades (CU
 | Arquitectura | Motivo por el cual no se seleccionó |
 |---|---|
 | Microkernel | El sistema no requiere de plugins independientes. |
-| Orientada a eventos | Las operaciones principales no están detonadas por un evento, todas se pueden resolverse mediante un modelo convencional. |
+| Orientada a eventos | Las operaciones principales no están detonadas por un evento, todas se pueden resolver mediante un modelo convencional. |
 | Microservicios | La escala del proyecto no justifica el costo ni la complejidad de gestionar múltiples servicios independientes. |
 | Espacial | No se esperan cargas de procesamiento que requieran distribución y replicación de datos en memoria. |
 
