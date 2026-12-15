@@ -1,7 +1,6 @@
-=============================================================
-  BUZÓN DE SUGERENCIAS ITAM — CÓMO ABRIRLO
-  Equipo PAID · Ingeniería de Software
-=============================================================
+# Buzón de Sugerencias ITAM — Cómo abrirlo
+
+Equipo PAID · Ingeniería de Software
 
 La aplicación está hecha en Python. No se compila: solo se
 necesita tener Python instalado y dar doble clic a un archivo.
