@@ -117,9 +117,9 @@ El sistema se divide en las siguientes capas:
 
 | Capa | Se implementa con | Casos de uso que la usan |
 |---|---|---|
-| Presentación | Aplicación web en **Firebase Hosting** | Formulario (CU-03), tablero (CU-08), consulta de folios (CU-10), panel (CU-12) |
-| Negocio | **Cloud Functions** (reglas, priorización, folios) + **Firebase Authentication** (solo cuentas `@itam.mx`) | CU-01, CU-04, CU-13, CU-22 |
-| Persistencia | Repositorios en Cloud Functions que leen y escriben en Firestore | Todos los que guardan o consultan datos |
+| Presentación | App web en **Flask** (páginas HTML) desplegada en **Cloud Run** | Formulario (CU-03), tablero (CU-08), consulta de folios (CU-10), panel (CU-12) |
+| Negocio | Módulos de reglas y servicios de la app Flask en **Cloud Run** + **Firebase Authentication** (solo cuentas `@itam.mx`) | CU-01, CU-04, CU-13, CU-22 |
+| Persistencia | Repositorios de la app Flask que leen y escriben en Firestore | Todos los que guardan o consultan datos |
 | Base de datos | **Cloud Firestore** (sugerencias, usuarios, historial de estados) | — |
 
 > **Implementación actual (demo):** la app está hecha en **Python con Flask** y respeta las mismas capas: `app.py` y `templates/` (presentación), `negocio/` (reglas y servicios) y `persistencia/` (repositorio). Para la demo los datos se guardan en un archivo JSON que imita a Firestore; en producción solo cambiaría la capa de persistencia.
@@ -261,7 +261,7 @@ flowchart LR
 | **1. Ideación** | Cada caso de uso es un issue en un tablero Kanban (Por hacer → En progreso → Hecho). | GitHub Projects |
 | **2. Código** | Una rama por issue y un Pull Request para integrar los cambios a `main`. | GitHub |
 | **3. Build** | En cada PR se corren automáticamente las pruebas de la app. Si algo falla, se corrige antes de fusionar. | GitHub Actions |
-| **4. Deploy** | Al fusionar a `main` se despliega a **pruebas** (staging). Para pasar a **producción** se crea una versión (`v1.0.0`). | GitHub Actions + Firebase Hosting |
+| **4. Deploy** | Al fusionar a `main` se despliega a **pruebas** (staging). Para pasar a **producción** se crea una versión (`v1.0.0`). | GitHub Actions + Cloud Run |
 | **5. Manage** | Revisamos errores y tiempos de carga, y tenemos una alerta si el gasto se acerca al presupuesto. Si algo falla, regresamos a la versión anterior en 1 minuto. La base de datos se respalda diario. | Firebase Console, Cloud Monitoring |
 | **6. Learn** | Cada semana, una retro de 15 minutos: qué salió mal y qué mejorar. Las sugerencias de los estudiantes sobre el propio buzón entran como issues nuevos. | GitHub Issues |
 
