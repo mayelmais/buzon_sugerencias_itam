@@ -166,6 +166,47 @@ La capa de persistencia será responsable de administrar el acceso a estas colec
 
 Para proteger el anonimato, la identidad del autor no estará disponible en los documentos consultables desde el tablero estudiantil ni desde el panel administrativo.
 
+### Modelo de almacenamiento
+
+Debido al uso de Cloud Firestore, la información se organizará mediante colecciones y documentos, utilizando un modelo de base de datos NoSQL.
+
+| Colección | Información almacenada |
+|---|---|
+| `usuarios` | Identificadores, roles y áreas de responsabilidad. |
+| `sugerencias` | Folio, título, descripción, categoría, estado, prioridad y fecha de creación. |
+| `categorias` | Nombre, peso de prioridad y área responsable. |
+| `autoriaPrivada` | Relación restringida entre una sugerencia y su autor para gestionar límites y notificaciones. |
+| `historialEstados` | Registro de los cambios de estado, fechas y respuestas oficiales de cada sugerencia. |
+| `apoyos` | Registro de los apoyos realizados por los usuarios para evitar duplicados. |
+
+El historial de estados y los apoyos podrán organizarse como subcolecciones de cada sugerencia.
+
+La capa de persistencia será responsable de administrar el acceso a estas colecciones mediante repositorios. Las referencias entre documentos permitirán recuperar la información relacionada sin depender de una estructura relacional tradicional.
+
+Para proteger el anonimato, la identidad del autor no estará disponible en los documentos consultables desde el tablero estudiantil ni desde el panel administrativo.
+
+
+### Seguridad y privacidad
+
+Para proteger la información de los usuarios, se contemplan las siguientes medidas:
+
+- Autenticación mediante cuentas institucionales verificadas del dominio `@itam.mx`.
+- Control de acceso basado en roles y áreas de responsabilidad.
+- Reglas de seguridad de Firestore que impidan accesos directos no autorizados.
+
+### Limitaciones arquitectónicas
+
+La arquitectura en capas presenta ciertas limitaciones frente a las demás.
+
+| Limitación | Medida de mitigación |
+|---|---|
+| Escalabilidad independiente limitada | Aprovechar la infraestructura administrada de Firebase y optimizar las consultas. |
+| Menor extensibilidad | Mantener componentes modulares e interfaces bien definidas. |
+| Dependencia de servicios centrales | Implementar monitoreo, respaldos y mecanismos de recuperación. |
+| Cambios que afectan varias capas | Utilizar pruebas automatizadas y revisiones de código. |
+
+Estas limitaciones se consideran aceptables para el alcance inicial del proyecto y el volumen estimado de usuarios.
+
 
 # 3. Costos de la aplicación
 
