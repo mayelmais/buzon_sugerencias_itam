@@ -14,7 +14,7 @@
 | **Estudiante** | Envía, consulta y apoya sugerencias, y sigue su folio. |
 | **Administrador** | Atiende las sugerencias de su área: cambia estados, prioriza y modera. |
 | **Administrador general** | Hace todo lo del Administrador y además da de alta a los administradores. |
-| **Firebase Authentication** | Sistema externo que valida que la cuenta sea `@itam.mx`. |
+| **Firebase Authentication** | Sistema externo que valida que la cuenta sea `@itam.mx` (Outlook institucional). |
 | **Programador de tareas** | Sistema externo que recalcula las prioridades cada noche. |
 
 Estudiante y Administrador son tipos de **Usuario ITAM** (generalización).
@@ -58,7 +58,7 @@ Estudiante y Administrador son tipos de **Usuario ITAM** (generalización).
 ### Casos de uso principales
 
 **CU-03 Enviar sugerencia** — *Estudiante*
-1. Llena título, descripción y categoría.
+1. 1. Llena título, categoría, ubicación del problema y descripción.
 2. El sistema le muestra sugerencias parecidas; si alguna es igual, puede apoyarla en lugar de crear otra.
 3. Envía la sugerencia y recibe un folio (`BZ-2026-000123`).
 
@@ -91,6 +91,7 @@ Cada noche se recalcula la prioridad de todas las sugerencias activas, para que 
 - **Estados:** Recibida → En revisión → En proceso → Solucionada. También puede pasar a Rechazada o Duplicada.
 - **Anonimato:** en las sugerencias anónimas nadie ve al autor, ni los administradores, pero el estudiante sí recibe sus avisos.
 - Cada administrador solo atiende las categorías de su área.
+- Solo los estudiantes pueden apoyar sugerencias; los administradores no, para que no inflen la prioridad de lo que ellos mismos atienden.
 
 # 2. Arquitectura
 
