@@ -1,4 +1,4 @@
-# Equipo PAID
+[README-demo.md](https://github.com/user-attachments/files/36358080/README-demo.md)# Equipo PAID
 
 - Pablo Ernesto Gómez Ignorosa
 - Ana Sofía Ceballos Martínez
@@ -323,3 +323,60 @@ Para el apartado de costos, usaríamos 548 personas como referencia inicial. Los
 ### Criterio de evaluación del piloto
 
 Al cierre del primer mes, compararemos el número de cuentas activas únicas con las **548** del escenario base. Si observamos menos de **230**, estaremos por debajo del escenario piloto. Para entender por qué, haremos una encuesta breve: preguntaremos a los estudiantes si conocían el buzón y si lo usaron. A quienes lo conocían pero no lo usaron, les preguntaremos qué se los impidió. Si pocos lo conocían, reforzaremos la difusión. Si reportan dificultades para usarlo, revisaremos el acceso y el formulario antes de ampliar el piloto.
+
+# Demo
+
+Aplicación web para que los estudiantes del ITAM propongan mejoras para la escuela, apoyen las ideas de sus compañeros y sigan cómo las atiende cada área. Los administradores de cada área revisan las sugerencias, las priorizan y actualizan su estado hasta resolverlas.
+
+## Demo de la aplicación
+
+La aplicación está hecha en **Python con Flask** y se encuentra en la carpeta [`buzon/`](buzon/).
+
+### Cómo correrla
+
+1. Instala [Python 3.10 o más nuevo](https://www.python.org/downloads/). En Windows, marca **"Add Python to PATH"**.
+2. Descarga el repositorio (**Code → Download ZIP**) y descomprímelo.
+3. Dentro de la carpeta `buzon`, da doble clic en `iniciar_windows.bat` (Windows) o `iniciar_mac_linux.command` (Mac).
+
+El navegador se abre solo en `http://127.0.0.1:5000`. Las instrucciones detalladas y la solución de problemas comunes están en [`entrega_buzon/README.md`](entrega_buzon/README.md).
+
+### Cuentas de prueba
+
+| Cuenta | Rol |
+|---|---|
+| `estudiante@itam.mx` | Estudiante |
+| `admin.ti@itam.mx` | Administrador de TI |
+| `admin.servicios@itam.mx` | Administrador de Servicios Generales |
+| `admin.general@itam.mx` | Administrador general |
+
+### Capturas
+
+**Inicio de sesión con el correo Outlook institucional**
+
+![Inicio de sesión](images/demo-login.png)
+
+**Tablero de sugerencias (estudiante):** ordenadas por prioridad, con filtros y apoyos.
+
+![Tablero de sugerencias](images/demo-tablero.png)
+
+**Nueva sugerencia:** si la idea ya existe, el sistema la muestra para apoyarla en lugar de repetirla. La ubicación del problema es obligatoria.
+
+![Nueva sugerencia](images/demo-nueva-sugerencia.png)
+
+**Atender una sugerencia (administrador):** cambio de estado con respuesta oficial, ajuste de prioridad, moderación e historial.
+
+![Atender sugerencia](images/demo-atender-admin.png)
+
+**Dashboard (administrador):** indicadores por categoría y estado, las más apoyadas y exportación a CSV.
+
+![Dashboard](images/demo-dashboard.png)
+
+### ¿Qué lo hace diferente?
+
+- **Evita sugerencias repetidas:** antes de guardar, detecta ideas parecidas y propone apoyarlas para concentrar los votos.
+- **Anonimato real:** en las sugerencias anónimas nadie ve al autor, ni los administradores, pero el estudiante sí recibe los avisos de su folio.
+- **Prioridad anti-olvido:** la prioridad sube con los apoyos, la importancia de la categoría y los días abierta, así que ninguna sugerencia se queda olvidada.
+- **Ubicación del problema:** cada sugerencia indica dónde está el problema, para que el área sepa a dónde ir.
+- **Seguimiento por folio:** cada sugerencia tiene un folio (`BZ-2026-000123`) con su historial de estados y la respuesta oficial del área.
+- **Solo los estudiantes votan:** los administradores no pueden apoyar, para no inflar la prioridad de lo que ellos mismos atienden.
+
