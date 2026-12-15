@@ -122,6 +122,8 @@ El sistema se divide en las siguientes capas:
 | Persistencia | Repositorios en Cloud Functions que leen y escriben en Firestore | Todos los que guardan o consultan datos |
 | Base de datos | **Cloud Firestore** (sugerencias, usuarios, historial de estados) | — |
 
+> **Implementación actual (demo):** la app está hecha en **Python con Flask** y respeta las mismas capas: `app.py` y `templates/` (presentación), `negocio/` (reglas y servicios) y `persistencia/` (repositorio). Para la demo los datos se guardan en un archivo JSON que imita a Firestore; en producción solo cambiaría la capa de persistencia.
+
 ![Diagrama de secuencia](images/diagrama_secuencia.png)
 
 
