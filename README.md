@@ -21,7 +21,7 @@ Estudiante y Administrador son tipos de **Usuario ITAM** (generalización).
 
 ### Diagrama
 
-<img width="2520" height="1905" alt="casos-de-uso" src="https://github.com/user-attachments/assets/30349de4-ed54-4651-9cb8-3e7d112287c2" />
+<img width="2520" height="1905" alt="casos-de-uso" src="https://github.com/user-attachments/assets/ab7fefcb-832c-4cc5-994d-4e37a284411d" />
 
 
 - **«include»:** el caso siempre usa al otro. Por ejemplo, enviar una sugerencia siempre genera un folio.
