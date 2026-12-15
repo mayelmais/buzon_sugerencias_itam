@@ -1,0 +1,61 @@
+{# CU-08 Tablero de sugerencias + CU-09 Apoyar #}
+{% extends "base.html" %}
+{% from "macros.html" import tarjeta %}
+{% block titulo %}Tablero{% endblock %}
+
+{% block contenido %}
+<div class="titulo-pagina">
+  <div>
+    <h1>Tablero de sugerencias</h1>
+    <p>Lo que propone la comunidad ITAM. Las más urgentes aparecen primero.</p>
+  </div>
+  {% if usuario.rol == "estudiante" %}
+    <a class="boton dorado" href="{{ url_for('nueva_sugerencia') }}">+ Nueva sugerencia</a>
+  {% endif %}
+</div>
+
+<div class="resumen">
+  <div class="dato"><div class="numero">{{ resumen.activas }}</div><div class="leyenda">Sugerencias activas</div></div>
+  <div class="dato"><div class="numero" style="color:var(--alta)">{{ resumen.alta }}</div><div class="leyenda">Con prioridad alta</div></div>
+  <div class="dato acento"><div class="numero">{{ resumen.solucionadas }}</div><div class="leyenda">Ya solucionadas</div></div>
+</div>
+
+{# Filtros: se mandan por la URL (método GET) #}
+<form class="filtros tarjeta" method="get">
+  <div>
+    <label for="q">Buscar</label>
+    <input type="search" id="q" name="q" value="{{ filtros.q }}" placeholder="WiFi, cafetería, biblioteca…">
+  </div>
+  <div>
+    <label for="categoria">Categoría</label>
+    <select id="categoria" name="categoria">
+      <option value="">Todas</option>
+      {% for c in categorias %}<option {% if filtros.categoria == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado">
+      <option value="activas" {% if filtros.estado == "activas" %}selected{% endif %}>Activas</option>
+      <option value="todas" {% if filtros.estado == "todas" %}selected{% endif %}>Todas</option>
+      {% for e in estados %}{% if e != "Duplicada" %}<option {% if filtros.estado == e %}selected{% endif %}>{{ e }}</option>{% endif %}{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="prioridad">Prioridad</label>
+    <select id="prioridad" name="prioridad">
+      <option value="">Todas</option>
+      {% for p in ["Alta", "Media", "Baja"] %}<option {% if filtros.prioridad == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="boton">Filtrar</button>
+</form>
+
+{% if sugerencias %}
+  <div class="rejilla">
+    {% for s in sugerencias %}{{ tarjeta(s, request.full_path) }}{% endfor %}
+  </div>
+{% else %}
+  <div class="tarjeta vacio">No hay sugerencias con esos filtros.</div>
+{% endif %}
+{% endblock %}

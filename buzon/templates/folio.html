@@ -1,0 +1,16 @@
+{# CU-10 Consulta de folios #}
+{% extends "base.html" %}
+{% block titulo %}Consultar folio{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta" style="max-width:620px; margin:20px auto;">
+  <h1>Consultar folio</h1>
+  <p class="ayuda">Escribe el folio que recibiste al enviar tu sugerencia para ver su estado y su historial.</p>
+  <form method="get">
+    <label for="folio">Folio</label>
+    <input type="text" id="folio" name="folio" value="{{ folio }}" placeholder="BZ-{{ anio }}-000001" required
+           style="font-family:Consolas,Menlo,monospace; font-size:1.2rem; text-transform:uppercase;">
+    <div class="acciones-fila"><button class="boton">Consultar</button></div>
+  </form>
+</div>
+{% endblock %}

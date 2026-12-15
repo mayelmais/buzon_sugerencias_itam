@@ -1,0 +1,639 @@
+{
+  "usuarios": {
+    "estudiante@itam.mx": {
+      "correo": "estudiante@itam.mx",
+      "nombre": "Estudiante de prueba",
+      "rol": "estudiante",
+      "area": "",
+      "categorias": []
+    },
+    "estudiante2@itam.mx": {
+      "correo": "estudiante2@itam.mx",
+      "nombre": "Segundo estudiante",
+      "rol": "estudiante",
+      "area": "",
+      "categorias": []
+    },
+    "admin.ti@itam.mx": {
+      "correo": "admin.ti@itam.mx",
+      "nombre": "Admin de TI",
+      "rol": "admin",
+      "area": "Tecnologías de la Información",
+      "categorias": [
+        "Tecnología"
+      ]
+    },
+    "admin.servicios@itam.mx": {
+      "correo": "admin.servicios@itam.mx",
+      "nombre": "Admin de Servicios Generales",
+      "rol": "admin",
+      "area": "Servicios Generales",
+      "categorias": [
+        "Infraestructura",
+        "Seguridad",
+        "Cafetería"
+      ]
+    },
+    "admin.escolar@itam.mx": {
+      "correo": "admin.escolar@itam.mx",
+      "nombre": "Admin de Servicios Escolares",
+      "rol": "admin",
+      "area": "Servicios Escolares",
+      "categorias": [
+        "Servicios escolares",
+        "Académico",
+        "Vida estudiantil",
+        "Otro"
+      ]
+    },
+    "admin.general@itam.mx": {
+      "correo": "admin.general@itam.mx",
+      "nombre": "Administrador general",
+      "rol": "admin_general",
+      "area": "Dirección de Servicios",
+      "categorias": []
+    }
+  },
+  "sugerencias": [
+    {
+      "folio": "BZ-2026-000001",
+      "titulo": "WiFi inestable en la biblioteca",
+      "descripcion": "La red se desconecta cada pocos minutos en el segundo piso de la biblioteca, sobre todo en horas pico.",
+      "categoria": "Tecnología",
+      "ubicacion": "Biblioteca, 2.º piso",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "En proceso",
+      "puntaje": 57,
+      "prioridad": "Alta",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-11-26 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-11-26 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-11-29 19:23",
+          "de": "Recibida",
+          "a": "En revisión",
+          "area": "Tecnologías de la Información",
+          "comentario": "Estamos midiendo la señal."
+        },
+        {
+          "fecha": "2026-12-05 19:23",
+          "de": "En revisión",
+          "a": "En proceso",
+          "area": "Tecnologías de la Información",
+          "comentario": "Se compraron dos antenas nuevas."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "titulo": "Más contactos eléctricos en salas de estudio",
+      "descripcion": "En las salas de estudio casi no hay contactos y la gente se pelea por los pocos que funcionan.",
+      "categoria": "Infraestructura",
+      "ubicacion": "Salas de estudio",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "En revisión",
+      "puntaje": 43,
+      "prioridad": "Media",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-04 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-04 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-12-08 19:23",
+          "de": "Recibida",
+          "a": "En revisión",
+          "area": "Servicios Generales",
+          "comentario": ""
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000003",
+      "titulo": "Mejor iluminación en el estacionamiento de noche",
+      "descripcion": "Al salir de clases nocturnas el estacionamiento está muy oscuro y da inseguridad caminar al coche.",
+      "categoria": "Seguridad",
+      "ubicacion": "Estacionamiento",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "Recibida",
+      "puntaje": 42,
+      "prioridad": "Media",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-09 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-09 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "titulo": "Más opciones vegetarianas en la cafetería",
+      "descripcion": "Solo hay una opción vegetariana al día y muchas veces se acaba antes de la una de la tarde.",
+      "categoria": "Cafetería",
+      "ubicacion": "Cafetería principal",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "En proceso",
+      "puntaje": 49,
+      "prioridad": "Alta",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-11-19 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-11-19 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-11-24 19:23",
+          "de": "Recibida",
+          "a": "En revisión",
+          "area": "Servicios Generales",
+          "comentario": ""
+        },
+        {
+          "fecha": "2026-12-02 19:23",
+          "de": "En revisión",
+          "a": "En proceso",
+          "area": "Servicios Generales",
+          "comentario": "Platicando con el proveedor."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000005",
+      "titulo": "Ampliar horario de Servicios Escolares en inscripciones",
+      "descripcion": "Durante inscripciones las filas son enormes y la ventanilla cierra temprano para quienes salen tarde de clase.",
+      "categoria": "Servicios escolares",
+      "ubicacion": "Servicios Escolares",
+      "autor_visible": "Anónimo",
+      "anonima": true,
+      "estado": "Recibida",
+      "puntaje": 21,
+      "prioridad": "Baja",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-11 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-11 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "titulo": "Dispensadores de agua en el edificio principal",
+      "descripcion": "No hay dónde rellenar botellas en el edificio principal; sería bueno instalar bebederos.",
+      "categoria": "Infraestructura",
+      "ubicacion": "Edificio principal",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "Solucionada",
+      "puntaje": 48,
+      "prioridad": "Alta",
+      "prioridad_manual": null,
+      "respuesta": "Se instalaron dos bebederos en la planta baja y uno en el segundo piso. ¡Gracias por la sugerencia!",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": true,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-10-25 19:23",
+      "fecha_cierre": "2026-11-09 19:23",
+      "historial": [
+        {
+          "fecha": "2026-10-25 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-10-30 19:23",
+          "de": "Recibida",
+          "a": "En revisión",
+          "area": "Servicios Generales",
+          "comentario": ""
+        },
+        {
+          "fecha": "2026-11-04 19:23",
+          "de": "En revisión",
+          "a": "En proceso",
+          "area": "Servicios Generales",
+          "comentario": ""
+        },
+        {
+          "fecha": "2026-11-09 19:23",
+          "de": "En proceso",
+          "a": "Solucionada",
+          "area": "Servicios Generales",
+          "comentario": "Instalados."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "titulo": "Asesorías de Cálculo antes de exámenes",
+      "descripcion": "Sería útil tener asesorías extra de Cálculo la semana previa a parciales, porque se saturan las regulares.",
+      "categoria": "Académico",
+      "ubicacion": "Salones de asesoría",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "En revisión",
+      "puntaje": 32,
+      "prioridad": "Media",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-07 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-07 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-12-10 19:23",
+          "de": "Recibida",
+          "a": "En revisión",
+          "area": "Servicios Escolares",
+          "comentario": "Lo estamos viendo con el departamento."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000008",
+      "titulo": "Señalización de rutas de evacuación",
+      "descripcion": "En algunos pasillos nuevos no hay señalización de rutas de evacuación ni puntos de reunión.",
+      "categoria": "Seguridad",
+      "ubicacion": "Pasillos del edificio nuevo",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "Recibida",
+      "puntaje": 40,
+      "prioridad": "Media",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-02 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-02 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000009",
+      "titulo": "Abrir el gimnasio más temprano",
+      "descripcion": "Abrir el gimnasio a las 6:00 para poder entrenar antes de las clases de las 7:00.",
+      "categoria": "Vida estudiantil",
+      "ubicacion": "Gimnasio",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "Rechazada",
+      "puntaje": 14,
+      "prioridad": "Baja",
+      "prioridad_manual": null,
+      "respuesta": "Por ahora no es posible: el personal de supervisión entra a las 7:00. Lo revisaremos el próximo semestre.",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-11-29 19:23",
+      "fecha_cierre": "2026-12-06 19:23",
+      "historial": [
+        {
+          "fecha": "2026-11-29 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        },
+        {
+          "fecha": "2026-12-06 19:23",
+          "de": "Recibida",
+          "a": "Rechazada",
+          "area": "Servicios Escolares",
+          "comentario": ""
+        }
+      ]
+    },
+    {
+      "folio": "BZ-2026-000010",
+      "titulo": "Impresoras sin papel en el centro de cómputo",
+      "descripcion": "Las impresoras del centro de cómputo se quedan sin papel desde temprano y nadie las rellena.",
+      "categoria": "Tecnología",
+      "ubicacion": "Centro de cómputo",
+      "autor_visible": "Estudiante ITAM",
+      "anonima": false,
+      "estado": "Recibida",
+      "puntaje": 13,
+      "prioridad": "Baja",
+      "prioridad_manual": null,
+      "respuesta": "",
+      "evidencia": "",
+      "oculta": false,
+      "motivo_oculta": "",
+      "archivada": false,
+      "duplicada_de": "",
+      "fecha_creacion": "2026-12-13 19:23",
+      "fecha_cierre": "",
+      "historial": [
+        {
+          "fecha": "2026-12-13 19:23",
+          "de": "",
+          "a": "Recibida",
+          "area": "Sistema",
+          "comentario": "Sugerencia registrada."
+        }
+      ]
+    }
+  ],
+  "autores_privados": {
+    "BZ-2026-000001": "estudiante2@itam.mx",
+    "BZ-2026-000002": "estudiante2@itam.mx",
+    "BZ-2026-000003": "estudiante@itam.mx",
+    "BZ-2026-000004": "alumno4@itam.mx",
+    "BZ-2026-000005": "estudiante@itam.mx",
+    "BZ-2026-000006": "alumno6@itam.mx",
+    "BZ-2026-000007": "alumno7@itam.mx",
+    "BZ-2026-000008": "alumno8@itam.mx",
+    "BZ-2026-000009": "estudiante2@itam.mx",
+    "BZ-2026-000010": "estudiante@itam.mx"
+  },
+  "apoyos": [
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno104@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno105@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno106@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno107@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000001",
+      "correo": "alumno108@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno104@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000002",
+      "correo": "alumno105@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000003",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000003",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000003",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000003",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno104@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno105@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000004",
+      "correo": "alumno106@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000005",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000005",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno104@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno105@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno106@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno107@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno108@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno109@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000006",
+      "correo": "alumno110@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "correo": "alumno102@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "correo": "alumno103@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000007",
+      "correo": "alumno104@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000008",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000009",
+      "correo": "alumno100@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000009",
+      "correo": "alumno101@itam.mx"
+    },
+    {
+      "folio": "BZ-2026-000009",
+      "correo": "alumno102@itam.mx"
+    }
+  ],
+  "notificaciones": [],
+  "contadores": {
+    "2026": 10
+  }
+}

@@ -1,0 +1,77 @@
+{# =============================================================
+   Plantilla base: encabezado, menú, mensajes y pie de página.
+   Todas las demás páginas "heredan" de esta.
+   ============================================================= #}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Buzón de Sugerencias{% endblock %} · ITAM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+  <div class="franja-dorada"></div>
+
+  {% if usuario %}
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="{{ url_for('inicio') }}">
+        <span class="logo-caja">
+          {# Logo del ITAM (static/img/logo_itam.svg).
+             Si no se encuentra, se muestra la palabra ITAM en su lugar. #}
+          <img src="{{ url_for('static', filename='img/logo_itam.svg') }}" alt="Logo ITAM"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+          <span class="logo-texto">ITAM</span>
+        </span>
+        <span class="marca-nombre">Buzón de Sugerencias<small>Instituto Tecnológico Autónomo de México</small></span>
+      </a>
+
+      <nav class="menu">
+        {% if usuario.rol == "estudiante" %}
+          {# Menú del estudiante #}
+          <a href="{{ url_for('tablero') }}" class="{% if request.endpoint == 'tablero' %}activo{% endif %}">Tablero</a>
+          <a href="{{ url_for('consulta_folio') }}" class="{% if request.endpoint == 'consulta_folio' %}activo{% endif %}">Consultar folio</a>
+          <a href="{{ url_for('mis_sugerencias') }}" class="{% if request.endpoint == 'mis_sugerencias' %}activo{% endif %}">
+            Mis sugerencias{% if avisos_sin_leer > 0 %}<span class="contador-avisos">{{ avisos_sin_leer }}</span>{% endif %}
+          </a>
+          <a href="{{ url_for('nueva_sugerencia') }}" class="boton-menu">+ Nueva sugerencia</a>
+        {% else %}
+          {# Menú de administradores #}
+          <a href="{{ url_for('panel_admin') }}" class="{% if request.endpoint in ['panel_admin', 'atender'] %}activo{% endif %}">Panel</a>
+          <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}activo{% endif %}">Dashboard</a>
+          <a href="{{ url_for('tablero') }}" class="{% if request.endpoint == 'tablero' %}activo{% endif %}">Tablero público</a>
+          {% if usuario.rol == "admin_general" %}
+            <a href="{{ url_for('administradores') }}" class="{% if request.endpoint == 'administradores' %}activo{% endif %}">Administradores</a>
+          {% endif %}
+        {% endif %}
+        <a href="{{ url_for('salir') }}" title="Sesión: {{ usuario.correo }}">Salir</a>
+      </nav>
+    </div>
+  </header>
+  {% endif %}
+
+  {% block pantalla_completa %}
+  <main>
+    <div class="contenedor">
+      {# Mensajes de éxito / error que mandan las rutas con flash() #}
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for tipo, texto in mensajes %}
+          <div class="mensaje {{ tipo }}">{{ texto }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block contenido %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      Buzón de Sugerencias ITAM · Equipo PAID · Ingeniería de Software {{ anio }}
+    </div>
+  </footer>
+  {% endblock %}
+</body>
+</html>

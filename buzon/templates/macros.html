@@ -1,0 +1,53 @@
+{# =============================================================
+   Piezas reutilizables (macros) para no repetir HTML.
+   ============================================================= #}
+
+{# Etiqueta de color para la prioridad: Alta, Media o Baja #}
+{% macro prioridad(valor) %}
+<span class="etiqueta prioridad-{{ valor }}">Prioridad {{ valor }}</span>
+{% endmacro %}
+
+{# Etiqueta de color para el estado (los espacios se cambian por guiones para la clase CSS) #}
+{% macro estado(valor) %}
+<span class="etiqueta estado-{{ valor|replace(' ', '-') }}">{{ valor }}</span>
+{% endmacro %}
+
+{# Botón "Apoyar" con sus tres casos: puedo apoyar, ya apoyé o es mía #}
+{% macro boton_apoyo(s, volver) %}
+  {% if s.es_mia %}
+    <button class="boton chico secundario" disabled>Es tuya</button>
+  {% elif s.ya_apoye %}
+    <button class="boton chico secundario" disabled>✓ Apoyada</button>
+  {% elif s.puede_apoyar and s.estado in ["Recibida", "En revisión", "En proceso"] %}
+    <form method="post" action="{{ url_for('apoyar', folio=s.folio) }}">
+      <input type="hidden" name="volver" value="{{ volver }}">
+      <button class="boton chico">+1 Apoyar</button>
+    </form>
+  {% endif %}
+{% endmacro %}
+
+{# Tarjeta de una sugerencia (tablero y sugerencias similares) #}
+{% macro tarjeta(s, volver) %}
+<article class="sugerencia p-{{ s.prioridad }}">
+  <div class="cuerpo">
+    <div class="arriba">
+      <span class="categoria">{{ s.categoria }}</span>
+      {{ prioridad(s.prioridad) }}
+    </div>
+    <h3><a href="{{ url_for('detalle', folio=s.folio) }}">{{ s.titulo }}</a></h3>
+    <p class="texto">{{ s.descripcion|truncate(130) }}</p>
+    <div class="meta">
+      <span class="folio">{{ s.folio }}</span>
+      {% if s.ubicacion %}<span>📍 {{ s.ubicacion }}</span>{% endif %}
+      <span>Hace {{ s.dias }} día{% if s.dias != 1 %}s{% endif %}</span>
+    </div>
+  </div>
+  <div class="abajo">
+    <div>{{ estado(s.estado) }}</div>
+    <div style="display:flex; gap:12px; align-items:center;">
+      <span class="apoyos"><span>{{ s.apoyos }}</span> apoyo{% if s.apoyos != 1 %}s{% endif %}</span>
+      {{ boton_apoyo(s, volver) }}
+    </div>
+  </div>
+</article>
+{% endmacro %}
