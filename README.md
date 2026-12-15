@@ -121,6 +121,9 @@ El sistema se divide en las siguientes capas:
 | Persistencia | Repositorios en Cloud Functions que leen y escriben en Firestore | Todos los que guardan o consultan datos |
 | Base de datos | **Cloud Firestore** (sugerencias, usuarios, historial de estados) | — |
 
+![Diagrama de secuencia](images/diagrama_secuencia.png)
+
+
 Además, **Cloud Scheduler** ejecuta cada noche el recálculo de prioridades (CU-22). Es una tarea programada, no un evento, por lo que no cambia la arquitectura en capas.
 
 ### Justificación de la arquitectura
