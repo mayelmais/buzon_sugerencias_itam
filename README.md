@@ -196,7 +196,7 @@ Estas limitaciones se consideran aceptables para el alcance inicial del proyecto
 
 # 4. Definición de 3 pruebas
 
-Las siguientes pruebas cubren tres riesgos del buzón: que entre alguien sin cuenta institucional, que se ordenen mal las sugerencias y que se pierda la confidencialidad o el seguimiento de un folio. Son pruebas propuestas; todavía no se reportan resultados de ejecución.
+Las siguientes pruebas cubren tres riesgos del buzón: que entre alguien sin cuenta institucional, que se ordenen mal las sugerencias y que se pierda la confidencialidad o el seguimiento de un folio. La P02 está automatizada en `tests/test_reglas.py` y pasa completa. El flujo de la P01 y la P03 se recorrió de principio a fin en la app sin errores.
 
 ### P01. Inicio de sesión con cuenta institucional
 
