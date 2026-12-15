@@ -194,6 +194,104 @@ Estas limitaciones se consideran aceptables para el alcance inicial del proyecto
 
 # 3. Costos de la aplicación
 
+La estimación económica se elaboró con la **Plantilla de costos.xlsx** proporcionada en clase y con el alcance funcional de los casos de uso CU-01 a CU-23 de este README. El desglose editable está en `costos/Costos_Buzon_Sugerencias_ITAM.xlsx`.
+
+## 3.1 Costo estimado de desarrollo
+
+La plantilla utiliza perfiles de costo (no nombres de integrantes) y los siguientes parámetros:
+
+| Parámetro | Valor conservado de la plantilla |
+|---|---:|
+| Sueldo mensual PM | $75,000 MXN |
+| Sueldo mensual Diseño | $60,000 MXN |
+| Sueldo mensual Desarrollo | $100,000 MXN |
+| Costo operativo mensual de referencia | $50,000 MXN |
+| Días laborables por mes | 20 |
+| Días productivos por mes | 15 (75 % de los días laborables) |
+| Porcentaje de trabajo por perfil | PM 40 %, Diseño 20 %, Desarrollo 60 % |
+| Ajuste de estimación | Estimado real = Estimado × 1.30 |
+| Costo operativo asignado al proyecto | 10 % del costo operativo calculado |
+| Impuestos estimados | 16 % |
+
+Los porcentajes de participación se conservaron como están en la plantilla. El factor 1.30 se aplicó de manera uniforme porque es el factor que aparece en las demás fórmulas/filas de ejemplo; el 1.75 que aparece aislado en la primera fila de la plantilla no se generalizó al proyecto.
+
+Los días de la columna **Estimado** son una estimación de planeación por funcionalidad y perfil, hecha a partir del alcance de los CU, no un registro de horas efectivamente trabajadas por los integrantes. La columna **Estimado real** es el estimado ajustado con el factor 1.30, no una medición histórica.
+
+### Desglose resultante
+
+| Concepto | Importe |
+|---|---:|
+| Trabajo estimado de PM | $35,750.00 |
+| Trabajo estimado de Diseño | $12,220.00 |
+| Trabajo estimado de Desarrollo | $201,500.00 |
+| **Subtotal de trabajo** | **$249,470.00** |
+| Costo operativo de referencia calculado (83.525 días × $2,500/día) | $208,812.50 |
+| Porción operativa asignada al proyecto (10 %) | $20,881.25 |
+| **Total antes de impuestos** | **$270,351.25** |
+| Impuestos estimados (16 %) | $43,256.20 |
+| **Costo estimado de desarrollo con impuestos** | **$313,607.45 MXN** |
+
+El costo operativo de referencia de $208,812.50 no se suma completo al proyecto: siguiendo la plantilla, solo se imputa el 10 %, es decir, $20,881.25. El costo total con impuestos es una valoración del esfuerzo para construir la solución, no dinero que el equipo estudiantil haya pagado ni una cotización de un proveedor.
+
+### Correspondencia entre funcionalidades y responsables del equipo
+
+La columna **Rol** de la plantilla mantiene PM, Diseño y Desarrollo, porque son los perfiles salariales incluidos en el modelo de clase. No reemplaza el reparto real del trabajo que ya está documentado en la sección 5:
+
+| Integrante | Responsabilidad asignada en el proyecto | Funcionalidades consideradas |
+|---|---|---|
+| Pablo | Pantallas del estudiante: formulario, tablero y consulta de folio. | CU-03 a CU-11 |
+| Ana Sofía | Pantallas del administrador: panel, cambio de estado y dashboard. | CU-12 a CU-20 |
+| Ismael | Lógica y base de datos: repositorios, reglas y priorización. | Lógica compartida por los casos de uso; persistencia y reglas de negocio. |
+| Dulce | DevOps, pruebas y documentación: pipeline, pruebas y documentación. | P01-P03, CI/CD, staging, despliegue y documentación. |
+
+El Excel desglosa expresamente CU-01 a CU-23 en grupos funcionales, además de la adaptación que falta para pasar de la demostración a la arquitectura de producción: Firestore, Firebase Authentication con Microsoft, Cloud Functions, Hosting y Cloud Storage. Esto es importante porque la demostración actual usa Flask y JSON, mientras que la arquitectura propuesta en la sección 2 contempla Firebase.
+
+## 3.2 Infraestructura mensual para el escenario base
+
+La sección 6 estima **548 usuarios activos al mes**. Para dimensionar el consumo —sin confundir personas con operaciones— usamos estos supuestos de planeación:
+
+- 5 sesiones por usuario al mes: 2,740 sesiones.
+- 10 lecturas y 2 escrituras de Firestore por sesión: 27,400 lecturas y 5,480 escrituras al mes.
+- 2 invocaciones de Cloud Functions por sesión: 5,480 invocaciones al mes.
+- 2 MB de recursos web transferidos por sesión: aproximadamente 5.48 GB al mes.
+- 50 evidencias nuevas al mes, con tamaño promedio de 2 MB: 100 MB de almacenamiento nuevo al mes.
+- Una tarea de Cloud Scheduler para ejecutar el recálculo/archivado programado.
+
+| Servicio de la arquitectura | Consumo supuesto | Cuota sin costo de referencia | Resultado estimado |
+|---|---:|---:|---|
+| Cloud Firestore | 27,400 lecturas/mes y 5,480 escrituras/mes | 50,000 lecturas/día, 20,000 escrituras/día, 1 GiB almacenado y 10 GiB de salida/mes | $0 dentro de cuota, suponiendo tráfico distribuido y consultas eficientes. |
+| Cloud Functions | 5,480 invocaciones/mes | 2 millones de invocaciones/mes; también hay cuotas sin costo de cómputo y salida | $0 dentro de cuota, suponiendo funciones ligeras. |
+| Firebase Hosting | 5.48 GB de transferencia/mes estimada | 10 GB de almacenamiento y hasta 10 GB/mes de transferencia sin costo, según la documentación de cuotas consultada | $0 dentro de cuota. |
+| Cloud Storage | 100 MB nuevos al mes | 5 GB-mes de almacenamiento sin costo para el bucket estándar actual, además de cuotas de operaciones/descarga | $0 inicialmente; el almacenamiento acumulado debe vigilarse. |
+| Cloud Scheduler | 1 tarea programada | 3 tareas gratuitas por cuenta de facturación al mes | $0 si la cuenta no utiliza ya esas tres tareas. |
+| Firebase Authentication | 548 usuarios activos/mes | Depende del proveedor y del modo exacto de federación configurado | Se considera $0 en el escenario base con el proveedor OAuth de Microsoft descrito por Firebase; debe verificarse en la consola antes del despliegue. |
+
+**Escenario alternativo de autenticación:** Firebase documenta el proveedor Microsoft con el identificador `microsoft.com`. La tarifa de Identity Platform diferencia proveedores estándar/sociales —con un nivel sin costo de hasta 50,000 usuarios activos mensuales— de proveedores OIDC/SAML personalizados, que tienen 50 usuarios activos mensuales sin costo y después cuestan USD $0.015 por usuario activo al mes. Si se implementara un proveedor OIDC personalizado en vez del proveedor Microsoft integrado, para 548 usuarios el costo ilustrativo sería `(548 − 50) × USD $0.015 = USD $7.47`, aproximadamente **$148.45 MXN al mes** usando el FIX de Banxico de $19.8735 MXN por dólar del 14/12/2026. Este importe es un escenario condicional, no el costo base asumido.
+
+Cloud Functions requiere el plan Blaze y una cuenta de facturación vinculada, aunque conserva cuotas sin costo para invocaciones y cómputo. Por eso, una estimación de $0 dentro de cuotas no significa que el servicio pueda desplegarse sin configurar facturación ni que nunca pueda generar cargos. Se deben activar alertas de presupuesto, revisar las métricas mensuales y recalcular cuando existan datos reales.
+
+## 3.3 Servicios no presupuestados
+
+- **Inteligencia artificial:** $0. La detección de sugerencias similares se calcula con similitud de Jaccard en `buzon/negocio/reglas.py`; no se consume una API de IA ni un modelo externo.
+- **Correo electrónico:** $0 en el alcance actual. Los avisos son internos a la aplicación; no se ha integrado un proveedor de correo.
+- **Dominio propio:** no incluido. La estimación supone utilizar el subdominio que proporciona Firebase Hosting.
+- **Mantenimiento mensual de personal:** no se agrega una cifra, porque el README no define horas mensuales de soporte ni un responsable/turno de mantenimiento posterior al lanzamiento. El 10 % operativo de la plantilla corresponde al costo operativo imputado al desarrollo inicial; no equivale a una mensualidad de soporte.
+
+Los precios y cuotas de nube son referencias públicas sujetas a región, configuración y cambios del proveedor. Antes de publicar, deberán validarse en la consola y en la calculadora oficial de Firebase/Google Cloud.
+
+**Fuentes consultadas:**
+
+- Firebase Pricing: https://firebase.google.com/pricing/
+- Firestore Pricing: https://firebase.google.com/docs/firestore/pricing
+- Firebase Hosting, cuotas y precios: https://firebase.google.com/docs/hosting/usage-quotas-pricing
+- Cloud Functions, facturación y cuota sin costo: https://firebase.google.com/docs/functions/faq-and-troubleshooting
+- Cloud Storage en Firebase: https://firebase.google.com/pricing/
+- Cloud Scheduler Pricing: https://cloud.google.com/scheduler/pricing
+- Firebase Authentication con Microsoft: https://firebase.google.com/docs/auth/web/microsoft-oauth
+- Identity Platform Pricing: https://cloud.google.com/identity-platform/pricing
+- Banxico, tipo de cambio FIX: https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html
+
+
 # 4. Definición de 3 pruebas
 
 Las siguientes pruebas cubren tres riesgos del buzón: que entre alguien sin cuenta institucional, que se ordenen mal las sugerencias y que se pierda la confidencialidad o el seguimiento de un folio. La P02 está automatizada en `tests/test_reglas.py` y pasa completa. El flujo de la P01 y la P03 se recorrió de principio a fin en la app sin errores.
