@@ -1,0 +1,73 @@
+{# CU-10 Seguimiento de una sugerencia + CU-11 historial de estados #}
+{% extends "base.html" %}
+{% from "macros.html" import prioridad, estado, boton_apoyo %}
+{% block titulo %}{{ s.folio }}{% endblock %}
+
+{% block contenido %}
+<p><a href="{{ url_for('tablero') }}">← Volver al tablero</a></p>
+
+<div class="dos-columnas">
+  <div>
+    <div class="tarjeta">
+      <span class="categoria">{{ s.categoria }}</span>
+      <h1>{{ s.titulo }}</h1>
+      <div class="meta" style="margin-bottom:12px;">
+        <span class="folio">{{ s.folio }}</span>
+        {{ estado(s.estado) }} {{ prioridad(s.prioridad) }}
+        <span>Por: {{ s.autor_visible }}</span>
+        {% if s.ubicacion %}<span>📍 {{ s.ubicacion }}</span>{% endif %}
+      </div>
+
+      {% if s.oculta %}
+        <div class="mensaje error">Esta sugerencia fue ocultada del tablero. Motivo: {{ s.motivo_oculta }}</div>
+      {% endif %}
+      {% if s.duplicada_de %}
+        <div class="mensaje info">Se unió a <a href="{{ url_for('detalle', folio=s.duplicada_de) }}">{{ s.duplicada_de }}</a>, que trata lo mismo.</div>
+      {% endif %}
+
+      <p>{{ s.descripcion }}</p>
+
+      {% if s.evidencia %}
+        <img class="evidencia-img" src="{{ url_for('static', filename=s.evidencia) }}" alt="Evidencia de la sugerencia">
+      {% endif %}
+
+      {# CU-16 Respuesta oficial del área #}
+      {% if s.respuesta %}
+        <div class="respuesta-oficial">
+          <strong>Respuesta oficial del área</strong>
+          <p style="margin:6px 0 0;">{{ s.respuesta }}</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <div class="tarjeta">
+      <h2>Historial de estados</h2>
+      <ul class="linea-tiempo">
+        {% for cambio in s.historial|reverse %}
+        <li>
+          <div class="fecha">{{ cambio.fecha }} · {{ cambio.area }}</div>
+          {% if cambio.de and cambio.de != cambio.a %}
+            <div>{{ estado(cambio.de) }} → {{ estado(cambio.a) }}</div>
+          {% elif not cambio.de %}
+            <div>{{ estado(cambio.a) }}</div>
+          {% endif %}
+          {% if cambio.comentario %}<p class="comentario">{{ cambio.comentario }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  <aside>
+    <div class="tarjeta" style="text-align:center;">
+      <div class="dato" style="box-shadow:none; border:none; padding:0;">
+        <div class="numero">{{ s.apoyos }}</div>
+        <div class="leyenda">estudiantes la apoyan</div>
+      </div>
+      <div style="margin-top:12px; display:flex; justify-content:center;">
+        {{ boton_apoyo(s, request.path) }}
+      </div>
+    </div>
+  </aside>
+</div>
+{% endblock %}

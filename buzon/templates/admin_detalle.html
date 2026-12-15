@@ -1,0 +1,110 @@
+{# Atender una sugerencia: CU-13 estado, CU-16 respuesta, CU-17 ajustar, CU-18 moderar #}
+{% extends "base.html" %}
+{% from "macros.html" import prioridad, estado %}
+{% block titulo %}Atender {{ s.folio }}{% endblock %}
+
+{% block contenido %}
+<p><a href="{{ url_for('panel_admin') }}">← Volver al panel</a></p>
+
+<div class="dos-columnas">
+  {# ---------- Columna izquierda: la sugerencia ---------- #}
+  <div>
+    <div class="tarjeta">
+      <span class="categoria">{{ s.categoria }}</span>
+      <h1>{{ s.titulo }}</h1>
+      <div class="meta" style="margin-bottom:12px;">
+        <span class="folio">{{ s.folio }}</span>
+        {{ estado(s.estado) }} {{ prioridad(s.prioridad) }}
+        <span><b>{{ s.apoyos }}</b> apoyo{% if s.apoyos != 1 %}s{% endif %} · {{ s.puntaje }} pts</span>
+        <span>Autor: {{ s.autor_visible }}</span>
+      </div>
+      {% if s.oculta %}<div class="mensaje error">Oculta del tablero. Motivo: {{ s.motivo_oculta }}</div>{% endif %}
+      <p>{{ s.descripcion }}</p>
+      {% if s.ubicacion %}<p class="ayuda">📍 {{ s.ubicacion }}</p>{% endif %}
+      {% if s.evidencia %}<img class="evidencia-img" src="{{ url_for('static', filename=s.evidencia) }}" alt="Evidencia">{% endif %}
+      {% if s.respuesta %}
+        <div class="respuesta-oficial"><strong>Respuesta oficial publicada</strong><p style="margin:6px 0 0;">{{ s.respuesta }}</p></div>
+      {% endif %}
+    </div>
+
+    <div class="tarjeta">
+      <h2>Historial</h2>
+      <ul class="linea-tiempo">
+        {% for cambio in s.historial|reverse %}
+        <li>
+          <div class="fecha">{{ cambio.fecha }} · {{ cambio.area }}</div>
+          {% if cambio.de and cambio.de != cambio.a %}<div>{{ estado(cambio.de) }} → {{ estado(cambio.a) }}</div>
+          {% elif not cambio.de %}<div>{{ estado(cambio.a) }}</div>{% endif %}
+          {% if cambio.comentario %}<p class="comentario">{{ cambio.comentario }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+
+  {# ---------- Columna derecha: acciones ---------- #}
+  <aside>
+    {# CU-13 Cambiar estado (solo se ofrecen los cambios válidos) #}
+    <form class="tarjeta" method="post">
+      <input type="hidden" name="accion" value="estado">
+      <h3>Cambiar estado</h3>
+      {% if siguientes %}
+        <label for="estado_nuevo">Nuevo estado</label>
+        <select id="estado_nuevo" name="estado_nuevo">
+          {% for e in siguientes %}<option>{{ e }}</option>{% endfor %}
+        </select>
+        <label for="comentario">Comentario para el historial <span class="ayuda">(opcional)</span></label>
+        <input type="text" id="comentario" name="comentario" placeholder="Ej. Ya se pidió el material">
+        <label for="respuesta">Respuesta oficial <span class="ayuda">(obligatoria si es {{ con_respuesta|join(" o ") }})</span></label>
+        <textarea id="respuesta" name="respuesta" style="min-height:90px;" placeholder="Lo que verá el estudiante…"></textarea>
+        <div class="acciones-fila"><button class="boton ancho">Guardar y notificar</button></div>
+      {% else %}
+        <p class="ayuda">Esta sugerencia ya está cerrada ({{ s.estado }}).</p>
+      {% endif %}
+    </form>
+
+    {# CU-17 Ajustar prioridad o categoría #}
+    <form class="tarjeta" method="post">
+      <input type="hidden" name="accion" value="ajustar">
+      <h3>Ajustar prioridad o categoría</h3>
+      <label for="categoria">Categoría</label>
+      <select id="categoria" name="categoria">
+        {% for c in categorias %}<option {% if s.categoria == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+      </select>
+      <label for="prioridad_manual">Prioridad</label>
+      <select id="prioridad_manual" name="prioridad_manual">
+        <option value="">Automática (por reglas)</option>
+        {% for p in ["Alta", "Media", "Baja"] %}<option {% if s.prioridad_manual == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+      </select>
+      <label for="justificacion">Justificación</label>
+      <input type="text" id="justificacion" name="justificacion" placeholder="Queda en el historial" required>
+      <div class="acciones-fila"><button class="boton secundario ancho">Guardar ajuste</button></div>
+    </form>
+
+    {# CU-18 Moderar #}
+    <div class="tarjeta">
+      <h3>Moderar</h3>
+      {% if not s.oculta %}
+      <form method="post">
+        <input type="hidden" name="accion" value="ocultar">
+        <label for="motivo">Ocultar del tablero</label>
+        <select id="motivo" name="motivo">
+          <option>Lenguaje ofensivo</option>
+          <option>Contiene datos personales</option>
+          <option>No es una sugerencia para el ITAM</option>
+        </select>
+        <div class="acciones-fila"><button class="boton peligro chico">Ocultar</button></div>
+      </form>
+      <hr>
+      {% endif %}
+      <form method="post">
+        <input type="hidden" name="accion" value="fusionar">
+        <label for="folio_principal">Fusionar con (duplicada)</label>
+        <input type="text" id="folio_principal" name="folio_principal" placeholder="BZ-{{ anio }}-000001">
+        <p class="ayuda">Esta sugerencia pasa a «Duplicada» y sus apoyos se suman a la principal.</p>
+        <button class="boton secundario chico">Fusionar</button>
+      </form>
+    </div>
+  </aside>
+</div>
+{% endblock %}

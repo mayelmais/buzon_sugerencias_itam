@@ -1,0 +1,16 @@
+{# Confirmación después de CU-03: se muestra el folio (CU-04) #}
+{% extends "base.html" %}
+{% block titulo %}Sugerencia enviada{% endblock %}
+
+{% block contenido %}
+<div class="tarjeta" style="max-width:620px; margin:20px auto; text-align:center;">
+  <h1>¡Gracias por tu sugerencia!</h1>
+  <p>Guarda tu folio para consultar cómo avanza:</p>
+  <div class="folio-grande">{{ folio }}</div>
+  <p class="ayuda">Te avisaremos en <b>Mis sugerencias</b> cada vez que cambie de estado.</p>
+  <div class="acciones-fila" style="justify-content:center;">
+    <a class="boton" href="{{ url_for('detalle', folio=folio) }}">Ver mi sugerencia</a>
+    <a class="boton secundario" href="{{ url_for('tablero') }}">Ir al tablero</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{# Mis sugerencias + avisos (CU-15 Notificar al estudiante) #}
+{% extends "base.html" %}
+{% from "macros.html" import prioridad, estado %}
+{% block titulo %}Mis sugerencias{% endblock %}
+
+{% block contenido %}
+<div class="titulo-pagina">
+  <div>
+    <h1>Mis sugerencias</h1>
+    <p>Incluye las que enviaste como anónimo: solo tú las ves aquí.</p>
+  </div>
+  <a class="boton dorado" href="{{ url_for('nueva_sugerencia') }}">+ Nueva sugerencia</a>
+</div>
+
+<div class="dos-columnas">
+  <div class="envoltura-tabla">
+    {% if sugerencias %}
+    <table class="tabla">
+      <tr><th>Folio</th><th>Sugerencia</th><th>Estado</th><th>Apoyos</th></tr>
+      {% for s in sugerencias %}
+      <tr>
+        <td class="folio">{{ s.folio }}</td>
+        <td>
+          <a href="{{ url_for('detalle', folio=s.folio) }}"><b>{{ s.titulo }}</b></a><br>
+          <span class="ayuda">{{ s.categoria }}{% if s.anonima %} · Anónima{% endif %}</span>
+        </td>
+        <td>{{ estado(s.estado) }}</td>
+        <td>{{ s.apoyos }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    {% else %}
+      <div class="vacio">Todavía no has enviado sugerencias.</div>
+    {% endif %}
+  </div>
+
+  <aside class="tarjeta">
+    <h2>Avisos</h2>
+    {% if avisos %}
+    <ul class="lista-avisos">
+      {% for aviso in avisos %}
+      <li class="{% if not aviso.leida %}nuevo{% endif %}">
+        <span>{{ aviso.mensaje }}</span>
+        <span class="ayuda" style="white-space:nowrap;">{{ aviso.fecha[5:10] }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+      <p class="ayuda">Aquí aparecerá cuando un área cambie el estado de tus sugerencias.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}
