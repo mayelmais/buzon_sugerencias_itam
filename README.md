@@ -96,7 +96,7 @@ Cada noche se recalcula la prioridad de todas las sugerencias activas, para que 
 
 ### Arquitectura seleccionada
 
-Para el desarrollo del buzón de sugerencias del ITAM se seleccionó una **arquitectura en capas**.
+Para el desarrollo del buzón de sugerencias del ITAM se seleccionó una arquitectura en capas.
 
 ![Diagrama de arquitectura en capas](images/arquitectura.png)
 
