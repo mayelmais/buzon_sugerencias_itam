@@ -1,0 +1,61 @@
+{# CU-19 Dashboard y reportes + CU-20 Exportar #}
+{% extends "base.html" %}
+{% from "macros.html" import prioridad, estado %}
+{% block titulo %}Dashboard{% endblock %}
+
+{% block contenido %}
+<div class="titulo-pagina">
+  <div>
+    <h1>Dashboard</h1>
+    <p>{% if usuario.rol == "admin_general" %}Todo el ITAM{% else %}{{ usuario.area }}{% endif %}</p>
+  </div>
+  <a class="boton dorado" href="{{ url_for('reporte') }}">⬇ Exportar reporte CSV</a>
+</div>
+
+<div class="resumen">
+  <div class="dato"><div class="numero">{{ datos.total }}</div><div class="leyenda">Sugerencias recibidas</div></div>
+  <div class="dato"><div class="numero">{{ datos.por_estado["Recibida"] + datos.por_estado["En revisión"] + datos.por_estado["En proceso"] }}</div><div class="leyenda">Por atender</div></div>
+  <div class="dato acento"><div class="numero">{{ datos.porcentaje_solucionadas }}%</div><div class="leyenda">Solucionadas</div></div>
+  <div class="dato"><div class="numero">{{ datos.dias_promedio }}</div><div class="leyenda">Días promedio para solucionar</div></div>
+</div>
+
+<div class="dos-columnas" style="grid-template-columns: 1fr 1fr;">
+  <div class="tarjeta">
+    <h2>Por categoría</h2>
+    {% for c, n in datos.por_categoria.items() %}
+    <div class="barra-fila">
+      <span>{{ c }}</span>
+      <div class="barra-fondo"><div class="barra" style="width: {{ (n * 100 / datos.max_categoria)|round }}%;"></div></div>
+      <b>{{ n }}</b>
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="tarjeta">
+    <h2>Por estado</h2>
+    {% for e, n in datos.por_estado.items() %}
+    <div class="barra-fila" style="grid-template-columns: 160px 1fr 40px;">
+      <span>{{ estado(e) }}</span>
+      <div class="barra-fondo"><div class="barra" style="width: {% if datos.total %}{{ (n * 100 / datos.total)|round }}{% else %}0{% endif %}%;"></div></div>
+      <b>{{ n }}</b>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="tarjeta" style="margin-top:22px;">
+  <h2>Las 5 con más apoyos</h2>
+  <table class="tabla">
+    <tr><th>Folio</th><th>Sugerencia</th><th>Estado</th><th>Prioridad</th><th>Apoyos</th></tr>
+    {% for s in datos.top %}
+    <tr>
+      <td class="folio">{{ s.folio }}</td>
+      <td><a href="{{ url_for('atender', folio=s.folio) }}">{{ s.titulo }}</a></td>
+      <td>{{ estado(s.estado) }}</td>
+      <td>{{ prioridad(s.prioridad) }}</td>
+      <td><b>{{ s.apoyos }}</b></td>
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

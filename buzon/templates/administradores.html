@@ -1,0 +1,63 @@
+{# CU-21 Gestionar administradores + tareas programadas (CU-22 y CU-23) #}
+{% extends "base.html" %}
+{% block titulo %}Administradores{% endblock %}
+
+{% block contenido %}
+<div class="titulo-pagina">
+  <div>
+    <h1>Administradores</h1>
+    <p>Asigna a cada área las categorías que atiende.</p>
+  </div>
+</div>
+
+<div class="dos-columnas">
+  <div class="envoltura-tabla">
+    <table class="tabla">
+      <tr><th>Correo</th><th>Rol</th><th>Área</th><th>Categorías</th></tr>
+      {% for a in admins %}
+      <tr>
+        <td><b>{{ a.correo }}</b></td>
+        <td>{% if a.rol == "admin_general" %}Administrador general{% else %}Administrador{% endif %}</td>
+        <td>{{ a.area }}</td>
+        <td class="ayuda">{% if a.rol == "admin_general" %}Todas{% else %}{{ a.categorias|join(", ") }}{% endif %}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <aside>
+    <form class="tarjeta" method="post">
+      <h3>Agregar o cambiar rol</h3>
+      <label for="correo">Correo @itam.mx</label>
+      <input type="email" id="correo" name="correo" required placeholder="persona@itam.mx">
+      <label for="rol">Rol</label>
+      <select id="rol" name="rol">
+        <option value="admin">Administrador de área</option>
+        <option value="admin_general">Administrador general</option>
+        <option value="estudiante">Quitar rol (vuelve a estudiante)</option>
+      </select>
+      <label for="area">Área</label>
+      <input type="text" id="area" name="area" placeholder="Ej. Servicios Generales">
+      <label>Categorías que atiende</label>
+      <div class="casillas-lista">
+        {% for c in categorias %}
+        <label><input type="checkbox" name="categorias" value="{{ c }}"> {{ c }}</label>
+        {% endfor %}
+      </div>
+      <div class="acciones-fila"><button class="boton ancho">Guardar</button></div>
+    </form>
+
+    <div class="tarjeta">
+      <h3>Tareas programadas</h3>
+      <p class="ayuda">En producción, Cloud Scheduler las corre cada noche. Aquí puedes ejecutarlas a mano para la demo.</p>
+      <form method="post" action="{{ url_for('tareas') }}">
+        <button class="boton secundario ancho">Recalcular prioridades y archivar</button>
+      </form>
+      <form method="post" action="{{ url_for('tareas') }}" style="margin-top:10px;">
+        <input type="hidden" name="reiniciar" value="si">
+        <button class="boton chico peligro ancho">Restaurar datos de ejemplo</button>
+      </form>
+    </div>
+  </aside>
+</div>
+{% endblock %}

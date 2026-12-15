@@ -1,0 +1,52 @@
+{# CU-01 Iniciar sesión. En producción el botón usaría Firebase Authentication con el proveedor de Microsoft (Outlook del ITAM). #}
+{% extends "base.html" %}
+{% block titulo %}Iniciar sesión{% endblock %}
+
+{% block pantalla_completa %}
+<div class="login">
+  <section class="login-izquierda">
+    <div>
+      <span class="logo-caja">
+        <img src="{{ url_for('static', filename='img/logo_itam.svg') }}" alt="Logo ITAM"
+             onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+        <span class="logo-texto">ITAM</span>
+      </span>
+    </div>
+    <h1>Buzón de Sugerencias</h1>
+    <p>Tu voz mejora el ITAM. Propón ideas, apoya las de tus compañeros y sigue cómo las atiende cada área.</p>
+    <ul class="login-pasos">
+      <li><b>1</b> Envía tu sugerencia y recibe un folio.</li>
+      <li><b>2</b> Apoya las que te importan para subir su prioridad.</li>
+      <li><b>3</b> Consulta tu folio y entérate cuando se solucione.</li>
+    </ul>
+  </section>
+
+  <section class="login-derecha">
+    <div class="login-caja">
+      {% with mensajes = get_flashed_messages(with_categories=true) %}
+        {% for tipo, texto in mensajes %}<div class="mensaje {{ tipo }}">{{ texto }}</div>{% endfor %}
+      {% endwith %}
+
+      <h2>Inicia sesión</h2>
+      <p class="ayuda">Usa tu correo institucional de Outlook <b>@itam.mx</b>, el mismo con el que entras a tu correo del ITAM.</p>
+
+      <form method="post">
+        <label for="correo">Correo institucional</label>
+        <input type="email" id="correo" name="correo" placeholder="tu.nombre@itam.mx" required>
+        <br><br>
+        <button class="boton-google" type="submit"><span aria-hidden="true">✉</span> Continuar con tu correo Outlook del ITAM</button>
+      </form>
+
+      <div class="separador">— Cuentas de prueba para la demo —</div>
+      <div class="cuentas-demo">
+        {% for cuenta in cuentas_demo %}
+        <form method="post">
+          <input type="hidden" name="correo" value="{{ cuenta.correo }}">
+          <button class="cuenta-demo" type="submit"><b>{{ cuenta.correo }}</b><span>{{ cuenta.rol }}</span></button>
+        </form>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+</div>
+{% endblock %}

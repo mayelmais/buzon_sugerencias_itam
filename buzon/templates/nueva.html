@@ -1,0 +1,77 @@
+{# CU-03 Enviar sugerencia (con CU-05 similares, CU-06 evidencia, CU-07 anónimo) #}
+{% extends "base.html" %}
+{% from "macros.html" import tarjeta %}
+{% block titulo %}Nueva sugerencia{% endblock %}
+
+{% block contenido %}
+<div class="formulario-angosto">
+  <div class="titulo-pagina">
+    <div>
+      <h1>Nueva sugerencia</h1>
+      <p>Cuéntanos qué se puede mejorar y dónde. Al enviarla recibirás un folio para darle seguimiento.</p>
+    </div>
+    <span class="etiqueta prioridad-Baja">Hoy llevas {{ enviadas_hoy }} de {{ limite }}</span>
+  </div>
+
+  {# CU-05: si ya existe una sugerencia parecida en el tablero, se muestra antes de guardar #}
+  {% if similares %}
+  <div class="caja-similares">
+    <h2>¿Es alguna de estas?</h2>
+    <p class="ayuda">Esta idea ya está en el tablero. Si es la misma, apóyala para que no se repita y suba más rápido.</p>
+    {% for s in similares %}{{ tarjeta(s, url_for('tablero')) }}{% endfor %}
+  </div>
+  {% endif %}
+
+  <form class="tarjeta" method="post" enctype="multipart/form-data">
+    {% if similares %}<input type="hidden" name="similares_revisadas" value="si">{% endif %}
+
+    <label for="titulo">Título <span class="ayuda">(10 a 100 caracteres)</span></label>
+    <input type="text" id="titulo" name="titulo" value="{{ formulario.titulo }}" maxlength="100" required
+           placeholder="Ej. Más contactos eléctricos en la biblioteca">
+
+    <div class="dos-campos">
+      <div>
+        <label for="categoria">Categoría</label>
+        <select id="categoria" name="categoria" required>
+          <option value="">Elige una categoría</option>
+          {% for c in categorias %}<option {% if formulario.categoria == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+        </select>
+      </div>
+      <div>
+        {# Ubicación del problema: la zona es obligatoria #}
+        <label for="zona">¿Dónde está el problema?</label>
+        <select id="zona" name="zona" required>
+          <option value="">Elige el lugar</option>
+          {% for z in zonas %}<option {% if formulario.zona == z %}selected{% endif %}>{{ z }}</option>{% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <label for="lugar_exacto">Lugar exacto <span class="ayuda">(opcional)</span></label>
+    <input type="text" id="lugar_exacto" name="lugar_exacto" value="{{ formulario.lugar_exacto }}" maxlength="100"
+           placeholder="Ej. 2.º piso, junto a las escaleras">
+
+    <label for="descripcion">Descripción <span class="ayuda">(20 a 1000 caracteres)</span></label>
+    <textarea id="descripcion" name="descripcion" maxlength="1000" required
+              placeholder="¿Qué pasa y por qué conviene cambiarlo?">{{ formulario.descripcion }}</textarea>
+
+    <label for="evidencia">Foto de evidencia <span class="ayuda">(opcional · JPG o PNG, máx. 5 MB)</span></label>
+    <input type="file" id="evidencia" name="evidencia" accept=".jpg,.jpeg,.png">
+    {% if similares %}<p class="ayuda">Si habías elegido una foto, vuelve a adjuntarla.</p>{% endif %}
+
+    <label class="casilla">
+      <input type="checkbox" name="anonima" value="si" {% if formulario.anonima %}checked{% endif %}>
+      <span><b>Publicar como anónimo.</b> Nadie verá tu nombre, ni los administradores. Tú sí recibirás los avisos de tu folio.</span>
+    </label>
+
+    <div class="acciones-fila">
+      {% if similares %}
+        <button class="boton">No es la misma, enviar la mía</button>
+      {% else %}
+        <button class="boton">Enviar sugerencia</button>
+      {% endif %}
+      <a class="boton secundario" href="{{ url_for('tablero') }}">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

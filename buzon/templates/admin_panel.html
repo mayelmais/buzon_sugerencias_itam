@@ -1,0 +1,67 @@
+{# CU-12 Revisar sugerencias (panel administrativo) #}
+{% extends "base.html" %}
+{% from "macros.html" import prioridad, estado %}
+{% block titulo %}Panel administrativo{% endblock %}
+
+{% block contenido %}
+<div class="titulo-pagina">
+  <div>
+    <h1>Panel administrativo</h1>
+    <p>
+      {% if usuario.rol == "admin_general" %}Administrador general · todas las categorías
+      {% else %}{{ usuario.area }} · {{ mis_categorias|join(", ") }}{% endif %}
+    </p>
+  </div>
+  <a class="boton secundario" href="{{ url_for('dashboard') }}">Ver dashboard</a>
+</div>
+
+<form class="filtros tarjeta" method="get" style="grid-template-columns: 1fr 1fr 1fr auto;">
+  <div>
+    <label for="estado">Estado</label>
+    <select id="estado" name="estado">
+      <option value="activas" {% if filtros.estado == "activas" %}selected{% endif %}>Activas (por atender)</option>
+      <option value="todas" {% if filtros.estado == "todas" %}selected{% endif %}>Todas</option>
+      {% for e in estados %}<option {% if filtros.estado == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="prioridad">Prioridad</label>
+    <select id="prioridad" name="prioridad">
+      <option value="">Todas</option>
+      {% for p in ["Alta", "Media", "Baja"] %}<option {% if filtros.prioridad == p %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="categoria">Categoría</label>
+    <select id="categoria" name="categoria">
+      <option value="">Todas mis categorías</option>
+      {% for c in mis_categorias %}<option {% if filtros.categoria == c %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+  </div>
+  <button class="boton">Filtrar</button>
+</form>
+
+<div class="envoltura-tabla">
+  {% if sugerencias %}
+  <table class="tabla">
+    <tr><th>Prioridad</th><th>Folio</th><th>Sugerencia</th><th>Estado</th><th>Apoyos</th><th>Días</th><th></th></tr>
+    {% for s in sugerencias %}
+    <tr>
+      <td>{{ prioridad(s.prioridad) }}<br><span class="ayuda">{{ s.puntaje }} pts</span></td>
+      <td class="folio">{{ s.folio }}</td>
+      <td>
+        <b>{{ s.titulo }}</b><br>
+        <span class="ayuda">{{ s.categoria }} · {{ s.autor_visible }}{% if s.oculta %} · <span style="color:var(--alta)">Oculta</span>{% endif %}</span>
+      </td>
+      <td>{{ estado(s.estado) }}</td>
+      <td><b>{{ s.apoyos }}</b></td>
+      <td>{{ s.dias }}</td>
+      <td><a class="boton chico" href="{{ url_for('atender', folio=s.folio) }}">Atender</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <div class="vacio">No hay sugerencias pendientes con esos filtros. ¡Buen trabajo!</div>
+  {% endif %}
+</div>
+{% endblock %}
