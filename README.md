@@ -166,25 +166,6 @@ La capa de persistencia será responsable de administrar el acceso a estas colec
 
 Para proteger el anonimato, la identidad del autor no estará disponible en los documentos consultables desde el tablero estudiantil ni desde el panel administrativo.
 
-### Modelo de almacenamiento
-
-Debido al uso de Cloud Firestore, la información se organizará mediante colecciones y documentos, utilizando un modelo de base de datos NoSQL.
-
-| Colección | Información almacenada |
-|---|---|
-| `usuarios` | Identificadores, roles y áreas de responsabilidad. |
-| `sugerencias` | Folio, título, descripción, categoría, estado, prioridad y fecha de creación. |
-| `categorias` | Nombre, peso de prioridad y área responsable. |
-| `autoriaPrivada` | Relación restringida entre una sugerencia y su autor para gestionar límites y notificaciones. |
-| `historialEstados` | Registro de los cambios de estado, fechas y respuestas oficiales de cada sugerencia. |
-| `apoyos` | Registro de los apoyos realizados por los usuarios para evitar duplicados. |
-
-El historial de estados y los apoyos podrán organizarse como subcolecciones de cada sugerencia.
-
-La capa de persistencia será responsable de administrar el acceso a estas colecciones mediante repositorios. Las referencias entre documentos permitirán recuperar la información relacionada sin depender de una estructura relacional tradicional.
-
-Para proteger el anonimato, la identidad del autor no estará disponible en los documentos consultables desde el tablero estudiantil ni desde el panel administrativo.
-
 
 ### Seguridad y privacidad
 
